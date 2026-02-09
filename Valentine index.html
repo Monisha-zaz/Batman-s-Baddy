@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine?</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+    overflow:hidden;
+}
+
+/* Floating Hearts */
+.heart{
+    position:absolute;
+    color:rgba(255,255,255,0.5);
+    font-size:20px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh) scale(0.5);}
+    100%{transform:translateY(-10vh) scale(1.2);}
+}
+
+.card{
+    width:90%;
+    max-width:420px;
+    padding:40px 25px;
+    text-align:center;
+    border-radius:25px;
+    backdrop-filter:blur(15px);
+    background:rgba(255,255,255,0.25);
+    box-shadow:0 20px 40px rgba(0,0,0,0.2);
+    animation:popup 0.8s ease;
+    position:relative;
+}
+
+@keyframes popup{
+    from{transform:scale(0.5); opacity:0;}
+    to{transform:scale(1); opacity:1;}
+}
+
+h1{
+    color:#8b004f;
+    font-weight:800;
+    margin-bottom:15px;
+}
+
+.sub{
+    color:#7a0044;
+    margin-bottom:25px;
+}
+
+button{
+    padding:14px 28px;
+    border:none;
+    border-radius:15px;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#yesBtn{
+    background:linear-gradient(45deg,#ff416c,#ff4b2b);
+    color:white;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+#yesBtn:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 20px rgba(255,0,100,0.8);
+}
+
+#noBtn{
+    background:white;
+    position:absolute;
+    color:#333;
+}
+
+.messageBox{
+    margin-top:15px;
+    padding:15px;
+    border-radius:15px;
+    background:white;
+    animation:fade 0.5s ease;
+}
+
+@keyframes fade{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.hidden{display:none;}
+
+img{
+    width:100%;
+    border-radius:20px;
+    margin-top:15px;
+    animation:popup 0.8s ease;
+}
+
+/* Confetti */
+.confetti{
+    position:fixed;
+    width:8px;
+    height:8px;
+    background:red;
+    animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+    0%{transform:translateY(-10vh) rotate(0);}
+    100%{transform:translateY(100vh) rotate(360deg);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="page1">
+    <h1>“Pavi… will you sit with me, watch the stars and the moon 🌒, and listen to AR music... lifelong?”</h1>
+    <p class="sub">Choose wisely. ('No'😌😌😌😌😌)</p>
+
+    <div id="tease" class="messageBox hidden"></div>
+
+    <button id="yesBtn">YES</button>
+    <button id="noBtn">NO</button>
+</div>
+
+<div class="card hidden" id="page2">
+    <h1>💖Appaaaaaaahhhhh 💖</h1>
+    <p>Appidi va vazhikuu 😘</p>
+
+    <!-- IMAGE FIXED HERE -->
+    <img src="yourphoto.jpg.jpeg" alt="My Love">
+
+    <h2>Love You Dude❤️</h2>
+    <p>-Gunduuuusss</p>
+</div>
+
+<script>
+
+/* Floating hearts */
+for(let i=0;i<25;i++){
+    let heart=document.createElement("div");
+    heart.innerHTML="💗";
+    heart.classList.add("heart");
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+15)+"px";
+    heart.style.animationDuration=(Math.random()*5+5)+"s";
+    document.body.appendChild(heart);
+}
+
+const noBtn=document.getElementById("noBtn");
+const teaseBox=document.getElementById("tease");
+const yesBtn=document.getElementById("yesBtn");
+
+const messages=[
+"Serupala Adipen Da Porriki🤨",
+"Tri-Nitrogen Pentoxide🫣",
+"Kutta payale Yessahh thodu da uncleeeehh",
+"🍌🔪😂",
+"Ayeee Peahh Gunduuuuuuuuu😒"
+];
+
+let index=0;
+let yesScale=1;
+
+noBtn.addEventListener("mouseover",()=>{
+    noBtn.style.left=Math.random()*250+"px";
+    noBtn.style.top=Math.random()*250+"px";
+
+    teaseBox.classList.remove("hidden");
+    teaseBox.innerText=messages[index%messages.length];
+    index++;
+
+    yesScale+=0.1;
+    yesBtn.style.transform=`scale(${yesScale})`;
+});
+
+yesBtn.addEventListener("click",()=>{
+    document.getElementById("page1").classList.add("hidden");
+    document.getElementById("page2").classList.remove("hidden");
+    createConfetti();
+});
+
+function createConfetti(){
+    for(let i=0;i<80;i++){
+        let conf=document.createElement("div");
+        conf.classList.add("confetti");
+        conf.style.left=Math.random()*100+"vw";
+        conf.style.backgroundColor=
+        "hsl("+Math.random()*360+",70%,60%)";
+        conf.style.animationDuration=(Math.random()*3+2)+"s";
+        document.body.appendChild(conf);
+    }
+}
+
+</script>
+
+</body>
+</html>
